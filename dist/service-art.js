@@ -6,7 +6,17 @@ window.hairline=figure=>{
   const svg=HL.mk('svg',{viewBox:'0 0 400 320','aria-hidden':'true'},stage);
   const read=document.createElement('span');read.hidden=true;stage.append(read);
   const mounted=figure.mount({stage,svg,read},figure.range[1]);
-  stage.closest('.featureCard').addEventListener('focus',()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const tour=HL.tour(stage,figure.tour);stage.closest('.featureCard').addEventListener('blur',()=>tour.stop(),{once:true});}});
-  addEventListener('pagehide',()=>mounted.destroy(),{once:true});
+  const preference=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false,tour=null;
+  const sync=()=>{
+   const play=visible&&!document.hidden&&!preference.matches;
+   if(play&&!tour)tour=HL.tour(stage,figure.tour||HL.LAP);
+   if(!play&&tour){tour.stop();tour=null;}
+  };
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.15});
+  observer.observe(stage);
+  document.addEventListener('visibilitychange',sync);
+  preference.addEventListener('change',sync);
+  addEventListener('pagehide',()=>{tour?.stop();observer.disconnect();mounted.destroy();},{once:true});
  }
 };
