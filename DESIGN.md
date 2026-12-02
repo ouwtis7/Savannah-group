@@ -242,3 +242,19 @@ Dedicated-page titles use the existing soft entrance over 900ms; the same reduce
 
 
 
+
+## Design review — 2 December 2026
+
+Summary: Good. Savanna’s blue palette and globe remain the identifying elements; consistent type and quieter service illustrations give the content a clearer hierarchy.
+
+Corrected findings:
+- High — The hover rendering lacked current typography and card styles, changing line wraps. It now loads the complete stylesheet set, preserves scoped IDs, synchronizes transforms and scrolling, and avoids interactive artwork and fields. Measured heading alignment differed by less than 0.15px on desktop.
+- High — Legacy container rules reduced mobile service titles to 17px. Replaced the obsolete card styles; titles now use 25px on mobile, with the primary policy card at 32px. Removed uneven inset offsets and artwork clipping. Typography guidance: apple-design/references/hig/typography.md, Ensuring legibility and Conveying hierarchy.
+- Medium — Section headings used competing sizes and italic phrases. A single responsive title scale now applies across homepage sections; only final words are italic, and the hero is upright and smaller.
+- Medium — The liquid overlay drew underlines beneath buttons. Removed that drawing; the main navigation keeps its single underline.
+- Medium — A vertical approach list conflicted with the requested flow. A horizontal four-step rail now highlights progress with scrolling; narrow screens retain a horizontally scrollable, keyboard-focusable rail. Layout guidance: apple-design/references/hig/layout.md.
+- Medium — Motion competed with text. Hairline artwork uses finite tweens, sleeps offscreen, and respects reduced motion; the liquid effect is restricted to desktop fine pointers. Motion guidance: apple-design/references/hig/motion.md, Best practices.
+
+Validation: inspected 1440px desktop and 390px mobile in light and dark themes; no horizontal page overflow. Dark navigation and page backgrounds both resolve to rgb(7,35,46). All five Hairline figures passed static validation, frame containment, read-out, console, and settled-motion checks. Table and landscape responses intentionally remain subtle (34–35% changed ink at thumbnail size) to keep attention on the service copy. Contrast of settled primary and body text is checked from their actual color values; scroll reveals complete earlier to preserve reading clarity.
+
+Platform scope: web layout, accessibility, typography, color, and motion principles apply; native Apple navigation conventions do not. SMTP delivery remains dependent on host credentials.

@@ -1,0 +1,3 @@
+Hairline engine and drawing conventions: https://github.com/lucasmarkes/hairline
+Installed skill: hairline-create. Kernel preserved unchanged.
+Five custom figures: src/figures. Integration: dist/service-art.js.

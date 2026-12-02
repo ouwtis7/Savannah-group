@@ -21,7 +21,7 @@ const grainLayer=document.createElement('div');grainLayer.className='liquid-grai
 let refreshTimer=0;
 let overMap=false;
 document.addEventListener('pointermove',e=>{overMap=Boolean(e.target.closest?.('.world-map-background,.has-grid-background,.service-figure,input,textarea,select'));},true);
-const lensAllowed=()=>finePointer.matches&&!motionPreference.matches&&!overMap;
+const lensAllowed=()=>innerWidth>820&&finePointer.matches&&!motionPreference.matches&&!overMap;
 function refreshLens(){
  const revealLight=document.body.classList.contains('dark');lens.classList.toggle('is-light',revealLight);
  lensContent.className=`theme-lens-content${revealLight?'':' dark'}${document.body.classList.contains('inner-page')?' inner-page':''}`;
@@ -48,3 +48,4 @@ new MutationObserver(scheduleRefresh).observe(document.body,{attributes:true,att
 for(const root of document.querySelectorAll('body > header,body > main'))new MutationObserver(records=>{if(records.some(record=>!record.target.closest?.('svg,.service-figure,.footer-wordmark')))scheduleRefresh();}).observe(root,{attributes:true,childList:true,subtree:true,characterData:true});
 motionPreference.addEventListener('change',()=>{liquid.hide();scheduleRefresh();});
 document.fonts.ready.then(refreshLens);
+
