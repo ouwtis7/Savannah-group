@@ -1,0 +1,13 @@
+{
+  "name": "savanna-redesign",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check dist/app.js",
+    "build": "node build-pages.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.1"
+  }
+}

@@ -1,0 +1,11 @@
+The four abstract service images are the demo images supplied by the user-referenced Prism Service Cards component by Matthias Oelschlegel.
+Reference: https://framer.com/m/PrismServiceCards-Mo0Tm4.js@9cBFMb56onrPcjwrzD8n
+Its source identifies these as Unsplash demo images hosted on Framer's CDN.
+service-0.jpg: https://framerusercontent.com/images/YNfi28KXr2iVTZ6pYehHSDSeJCo.jpg
+service-1.jpg: https://framerusercontent.com/images/XB52l4CwHVmBqfCltt5TtXUhyc.jpg
+service-2.jpg: https://framerusercontent.com/images/BklOWwUNNpkZE1dUMA539TE4Q.jpg
+service-3.jpg: https://framerusercontent.com/images/8D4IJfyObrYEypAq9C02mqMMpz4.jpg
+The static HTML/CSS/JavaScript card implementation is independently adapted for Savanna; no Framer runtime is used.
+The pointer reveal is inspired by https://beloved-accessibility-912447.framer.app/ and uses Savanna's existing dark theme.
+
+reveal-grain.png and liquid-geometry.js: adapted from the published free Beneath Reveal component by BuiltByKern, https://beloved-accessibility-912447.framer.app/. Motion settings taken from the reference page.

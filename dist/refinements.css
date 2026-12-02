@@ -1,0 +1,53 @@
+/* Shared typography and measured, content-first interactions. */
+body:not(.inner-page) main{--section-title:clamp(2.25rem,4vw,3.75rem)}
+body:not(.inner-page) :is(.section-heading,.approach-heading,.insights-heading,.contact-top,.savanna-bento .intro) h2{font-size:var(--section-title);line-height:1.12;letter-spacing:-.045em;font-weight:500}
+.hero h1{font-size:clamp(2.7rem,5.2vw,4.5rem);font-style:normal;line-height:1.06}
+.hero h1 em{font:inherit}
+body a:hover,body button:hover{text-decoration:none}
+.text-link{border-bottom:0}
+.email{text-decoration:none}
+.header nav a:hover:after,.header nav a:focus-visible:after{transform:scaleX(1)}
+.theme-lens-content{margin:0;font-family:'Google Sans',sans-serif}
+.theme-lens-content p{font-family:'Poppins',sans-serif}
+.liquid-grain{opacity:.08}
+.horizontal-approach{display:block;overflow:visible}
+.horizontal-approach .approach-heading{position:static;display:grid;grid-template-columns:1.4fr 1fr;gap:20px 70px;align-items:start}
+.horizontal-approach .section-label{grid-column:1/-1;margin-bottom:8px}
+.horizontal-approach .approach-heading h2{grid-row:2/4}
+.horizontal-approach .approach-heading h2 br:nth-of-type(2){display:none}
+.horizontal-approach .approach-heading p{margin:0;max-width:480px}
+.horizontal-approach .approach-heading .button{justify-self:start;margin-top:4px}
+.approach-timeline{margin-top:64px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--primary) transparent;padding:12px 0 20px;outline-offset:6px}
+.horizontal-approach .approach-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin:0;gap:0;--progress:0}
+.horizontal-approach .approach-steps:before,.horizontal-approach .approach-steps:after{content:'';position:absolute;top:23px;left:23px;right:calc(25% - 23px);height:2px;background:var(--line);transform-origin:left}
+.horizontal-approach .approach-steps:after{background:var(--primary);transform:scaleX(var(--progress));transition:transform .15s linear}
+.horizontal-approach .approach-steps article,.horizontal-approach .approach-steps article:first-child{position:relative;border:0;padding:0 28px 0 0;scroll-snap-align:start}
+.horizontal-approach .step-marker,.horizontal-approach .approach-steps article:first-child .step-marker{position:relative;inset:auto;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--muted);font-size:16px;z-index:1;margin-bottom:32px;transition:background .3s,color .3s,box-shadow .3s}
+.horizontal-approach article.is-active .step-marker{background:var(--primary);border-color:var(--primary);color:white;box-shadow:0 0 0 7px #00688b14}
+.horizontal-approach .approach-steps h3{font-size:clamp(1.35rem,1.9vw,1.65rem);line-height:1.18;max-width:260px}
+.horizontal-approach .approach-steps p{font-size:.9rem;line-height:1.65;margin-top:16px}
+.horizontal-approach article.is-active h3{color:var(--primary)}
+.dark .horizontal-approach article.is-active h3{color:#8dd4ec}
+@media(max-width:820px){.hero h1{font-size:clamp(2.5rem,7.8vw,4rem)}.horizontal-approach .approach-heading{display:block}.horizontal-approach .approach-heading p{margin:24px 0}.horizontal-approach .approach-steps{grid-template-columns:repeat(4,270px)}.approach-timeline{margin-top:40px}.horizontal-approach .approach-steps:before,.horizontal-approach .approach-steps:after{right:247px}.horizontal-approach .approach-steps article{padding-right:30px}.horizontal-approach .approach-steps h3{font-size:1.5rem}.horizontal-approach .approach-steps p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.horizontal-approach *{transition:none!important}.horizontal-approach .approach-steps:after{transform:scaleX(1)}}
+.horizontal-approach .approach-steps article.is-active .step-marker{background:var(--primary);border-color:var(--primary);color:#fff}@media(max-width:820px){.horizontal-approach .approach-steps{width:1080px}}
+/* Hairline service artwork: fine blue strokes, no competing gradients. */
+.savanna-bento .featureCard{background:#fff;box-shadow:none;border:1px solid #dce7eb}
+.savanna-bento .featureCard:before,.savanna-bento .featureCard:after{display:none}
+.savanna-bento .featureCard .cardContent{position:relative;z-index:2;max-width:60%;padding:24px}
+.savanna-bento .featureCard .cardContent p{font-size:14px;line-height:1.55}
+.savanna-bento .featureCard .cardContent h3{font-size:28px}
+.savanna-bento .createCard .cardContent{max-width:90%}
+.savanna-bento .createCard .cardContent h3{font-size:36px}
+.savanna-bento .service-figure{position:absolute;right:0;bottom:0;width:46%;height:82%;--hairline-plate:#fff;--hairline-hi:#00688b;--hairline-edge:#6596a7;--hairline-mid:#9bb8c1;--hairline-lo:#ccdce1}
+.savanna-bento .createCard .service-figure{width:85%;height:66%;right:-4%;bottom:-5%}
+.savanna-bento .service-figure>svg{width:100%;height:100%;stroke:none}
+.savanna-bento.motion .featureCard:hover{transform:translateY(-3px);box-shadow:0 8px 24px #082d3c08}
+.dark .savanna-bento .service-figure{--hairline-plate:#163d4b;--hairline-hi:#b4e5f2;--hairline-edge:#7bb2c3;--hairline-mid:#527e8e;--hairline-lo:#315a6a}
+@media(max-width:600px){.savanna-bento .featureCard .cardContent{padding:24px;max-width:65%}.savanna-bento .featureCard .cardContent h3{font-size:25px}.savanna-bento .createCard .cardContent{max-width:100%}.savanna-bento .createCard .cardContent h3{font-size:32px}.savanna-bento .service-figure{right:-4%;width:49%;bottom:-8%}.savanna-bento .createCard .service-figure{height:59%;right:-5%}.savanna-bento .organizeCard{min-height:260px}}
+@media(prefers-reduced-motion:reduce){.savanna-bento.motion .featureCard:hover{transform:none}}
+.savanna-bento .featureCard .cardContent{left:auto;bottom:auto;padding:26px;max-width:67%}
+.savanna-bento .createCard .cardContent{max-width:92%;padding-right:52px}
+.savanna-bento .createCard .service-figure{width:86%;height:63%;right:0;bottom:3%}
+.savanna-bento .service-figure{bottom:0;right:0}
+@media(max-width:600px){.savanna-bento .featureCard .cardContent{max-width:73%}.savanna-bento .createCard .cardContent{max-width:100%}.savanna-bento .createCard .service-figure{height:55%;bottom:2%;right:0}}

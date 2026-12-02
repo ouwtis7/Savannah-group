@@ -1,0 +1,2 @@
+Hero globe inspired by https://bewildered-snow-284775.framer.app/
+Local Canvas renderer. Land mask: https://unpkg.com/three-globe@2.31.1/example/img/earth-water.png

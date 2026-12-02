@@ -1,0 +1,10 @@
+node_modules
+.env
+.env.*
+.impeccable
+.openai
+research
+*.zip
+dist/assets/hero-background.mp4
+dist/assets/hero-herd.jpg
+dist/assets/hero-savanna.jpg

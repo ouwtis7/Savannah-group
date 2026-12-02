@@ -1,0 +1,5 @@
+Reference: https://advancedworldmap.framer.website/
+Country geometry: Natural Earth v5.1.2, 1:110m admin 0 countries, public domain. Miller projection.
+Locations and regional reach: https://www.thesavannagroup.com/ (checked 26 November 2026).
+Nairobi office: Merchant Square, Riverside Drive, Nairobi, Kenya. US contact: 830 8th Avenue South, Kirkland WA 98033. Pins use city coordinates.
+Regions are not a claim of an office or active engagement in every constituent country.

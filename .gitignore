@@ -1,0 +1,11 @@
+node_modules/
+.impeccable/review/
+*.zip
+.env
+.env.*
+!.env.example
+
+.openai/
+.impeccable/
+.vercel/
+dist/assets/site-font-*.ttf
