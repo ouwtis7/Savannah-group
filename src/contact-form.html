@@ -1,0 +1,32 @@
+<form class="enquiry-form stepped-form" id="enquiry-form">
+ <div class="form-tabs" role="tablist" aria-label="Enquiry steps">
+  <button type="button" role="tab" id="contact-tab-1" aria-controls="contact-step-1" aria-selected="true"><span>01</span> Your details</button>
+  <button type="button" role="tab" id="contact-tab-2" aria-controls="contact-step-2" aria-selected="false" tabindex="-1"><span>02</span> Subject</button>
+  <button type="button" role="tab" id="contact-tab-3" aria-controls="contact-step-3" aria-selected="false" tabindex="-1"><span>03</span> Your project</button>
+ </div>
+ <div class="form-step" id="contact-step-1" role="tabpanel" aria-labelledby="contact-tab-1">
+  <h2>First, let’s get acquainted.</h2><p>Share your details so our team can get back to you.</p>
+  <label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label>
+  <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="you@organization.com"></label>
+  <label>Organization <span>(optional)</span><input name="organization" autocomplete="organization" maxlength="150" placeholder="Your organization"></label>
+ </div>
+ <div class="form-step" id="contact-step-2" role="tabpanel" aria-labelledby="contact-tab-2">
+  <h2>What brings you to Savanna?</h2><p>Choose the subject that best fits your enquiry.</p>
+  <fieldset class="subject-options"><legend class="visually-hidden">Area of interest</legend>
+   <label><input type="radio" name="service" value="Policy advocacy" required><span>Policy advocacy<small>Shape policy and build alignment.</small></span></label>
+   <label><input type="radio" name="service" value="Strategic project management"><span>Strategic project management<small>Move strategy into delivery.</small></span></label>
+   <label><input type="radio" name="service" value="Research &amp; insights"><span>Research &amp; insights<small>Turn evidence into direction.</small></span></label>
+   <label><input type="radio" name="service" value="ESG consulting"><span>ESG consulting<small>Connect commitments with outcomes.</small></span></label>
+   <label><input type="radio" name="service" value="Working with Savanna"><span>Working with Savanna<small>Explore a role or collaboration.</small></span></label>
+   <label><input type="radio" name="service" value="General enquiry"><span>Something else<small>Start a broader conversation.</small></span></label>
+  </fieldset>
+ </div>
+ <div class="form-step" id="contact-step-3" role="tabpanel" aria-labelledby="contact-tab-3">
+  <h2>Tell us what you have in mind.</h2><p>A little context helps us connect you with the right people.</p>
+  <label>Where are you in the process? <span>(optional)</span><select name="projectStage"><option value="">Select a stage</option><option>Exploring an idea</option><option>Planning a project</option><option>Ready to get started</option><option>Improving an existing initiative</option></select></label>
+  <label>Your project or message<textarea name="message" rows="5" required minlength="10" maxlength="3700" placeholder="Tell us about your priorities, context, and the support you are looking for."></textarea></label>
+  <p class="form-note">Your enquiry will be sent to info@savannahgroup.com.</p>
+ </div>
+ <div class="form-step-actions"><button type="button" class="button form-back" hidden>← Back</button><span class="step-count" aria-live="polite">Step 1 of 3</span><button type="button" class="button primary form-next">Continue <span aria-hidden="true">→</span></button><button class="button primary" type="submit">Send enquiry <span aria-hidden="true">↗</span></button></div>
+ <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>

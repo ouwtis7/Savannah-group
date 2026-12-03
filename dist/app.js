@@ -29,11 +29,11 @@ filterButtons.forEach(button=>button.addEventListener('click',()=>{selectedFilte
 searchInput?.addEventListener('input',filterInsights);if(searchInput)filterInsights();
 const enquiryForm=document.querySelector('#enquiry-form');
 if(enquiryForm){
- const service=new URLSearchParams(location.search).get('service');if(service&&[...enquiryForm.elements.service.options].some(option=>option.value===service))enquiryForm.elements.service.value=service;
+ const service=new URLSearchParams(location.search).get('service');if(service){const radio=[...enquiryForm.querySelectorAll('[name=service]')].find(input=>input.value===service);if(radio)radio.checked=true;}
  const status=document.querySelector('#form-status'),button=enquiryForm.querySelector('button[type=submit]');
  enquiryForm.addEventListener('submit',async event=>{
-  event.preventDefault();if(button.disabled||!enquiryForm.reportValidity())return;
-  const data=Object.fromEntries(new FormData(enquiryForm));const label=button.innerHTML;
+  event.preventDefault();if(button.disabled||!(enquiryForm.validateSteps?enquiryForm.validateSteps():enquiryForm.reportValidity()))return;
+  const data=Object.fromEntries(new FormData(enquiryForm));if(data.projectStage)data.message+=`\n\nProject stage: ${data.projectStage}`;delete data.projectStage;const label=button.innerHTML;
   button.disabled=true;button.textContent='Sending…';enquiryForm.setAttribute('aria-busy','true');status.hidden=true;
   try{
    const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(45000)});
