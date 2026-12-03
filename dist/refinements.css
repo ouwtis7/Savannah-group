@@ -134,4 +134,4 @@ body:has(.contact-page-background):not(.dark){--paper:#fff;background:#fff}
 .contact-email svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;stroke-width:1.5}
 .contact-email span{min-width:0;overflow-wrap:anywhere}
 .contact-page-background .contact-email:hover{color:var(--ink)}
-@media(min-width:821px){.contact-page-background .contact-layout{grid-template-columns:minmax(0,calc(25% - 32px)) minmax(0,75%);gap:32px}.contact-page-background .stepped-form{width:100%;max-width:none}.contact-page-background .contact-details address{font-size:14px}.contact-page-background .contact-details h2{font-size:1.35rem}}
+@media(min-width:821px){.contact-page-background .contact-layout{grid-template-columns:minmax(0,calc(40% - 32px)) minmax(0,60%);gap:32px}.contact-page-background .stepped-form{width:100%;max-width:none}.contact-page-background .contact-details address{font-size:14px}.contact-page-background .contact-details h2{font-size:1.35rem}}
