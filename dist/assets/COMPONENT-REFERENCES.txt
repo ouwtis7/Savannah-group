@@ -3,3 +3,4 @@ https://framer.com/m/Particle-Team-Card-IdxuL4.js@C9iISaq6bmEjemNnWUxS
 https://framerusercontent.com/modules/BZ7XwaQSvShWhNb8cOdl/Rj5r9aya4Fis4XZOGInD/ParticlePortrait.js
 Article layout reference: https://blogarticlecards.framer.website/
 Existing Savanna team names, biographies, portraits and article summaries retained.
+Contact dot grid: https://framer.com/m/Dot-Grid-BG-GVxaLr.js@mfNBQfaPK0E7CX1epbhh — transparent grey-dot adaptation.

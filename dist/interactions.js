@@ -20,7 +20,7 @@ const lensContent=document.createElement('body');lensContent.className='theme-le
 const grainLayer=document.createElement('div');grainLayer.className='liquid-grain';lensShadow.append(grainLayer);
 let refreshTimer=0;
 let overMap=false;
-document.addEventListener('pointermove',e=>{overMap=Boolean(e.target.closest?.('.world-map-background,.has-grid-background,.service-figure,.team-grid,.enquiry-form,.insights,input,textarea,select'));},true);
+document.addEventListener('pointermove',e=>{overMap=Boolean(e.target.closest?.('.world-map-background,.has-grid-background,.service-figure,.team-grid,.enquiry-form,.contact-page-background,.insights,input,textarea,select'));},true);
 const lensAllowed=()=>innerWidth>820&&finePointer.matches&&!motionPreference.matches&&!overMap;
 function refreshLens(){
  const revealLight=document.body.classList.contains('dark');lens.classList.toggle('is-light',revealLight);

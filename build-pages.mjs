@@ -11,7 +11,7 @@ const contactForm=await readFile('src/contact-form.html','utf8');
 const bento=await readFile('src/services-bento.html','utf8');
 home=home.replace(/<section class="services[^"]*" id="services">[\s\S]*?<\/section>/,bento);
 home=home.replace('<script src="app.js" defer></script>','<script src="app.js" defer></script><script src="wordmark.js" defer></script><script src="text-reveal.js" defer></script>');
-home=home.replace('</head>','<link rel="stylesheet" href="interactions.css"><link rel="stylesheet" href="bento.css"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="refinements.css"><script src="form-steps.js" defer></script><script src="insight-carousel.js" defer></script><script src="approach-timeline.js" defer></script><script src="assets/hairline-kernel.js" defer></script><script src="team-particles.js" defer></script><script src="service-art.js" defer></script><script src="service-figures.js" defer></script><script src="interactions.js" type="module"></script></head>');
+home=home.replace('</head>','<link rel="stylesheet" href="interactions.css"><link rel="stylesheet" href="bento.css"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="refinements.css"><script src="contact-dots.js" defer></script><script src="form-steps.js" defer></script><script src="insight-carousel.js" defer></script><script src="approach-timeline.js" defer></script><script src="assets/hairline-kernel.js" defer></script><script src="team-particles.js" defer></script><script src="service-art.js" defer></script><script src="service-figures.js" defer></script><script src="interactions.js" type="module"></script></head>');
 home=home.replace('<link rel="stylesheet" href="styles.css">','<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css">');
 const routes={about:'about.html',services:'services.html',approach:'approach.html',team:'team.html',insights:'blog.html',contact:'contact.html'};
 for(const [id,url] of Object.entries(routes))home=home.replaceAll(`href="#${id}"`,`href="${url}"`);
@@ -34,6 +34,7 @@ async function page(route,title,description,body,{nav=route,compactFooter=false}
  if(['about.html','services.html','blog.html'].includes(route)){await rm('dist/'+route,{force:true});return;}
  let prefix=head.replace(/<title>.*?<\/title>/,`<title>${title} — Savanna Group</title>`).replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${description}">`).replace('<body>','<body class="inner-page">');
  prefix=active(prefix,nav);
+ if(route==='contact.html')body=`<div class="contact-page-background">${body}</div>`;
  let ending=compactFooter?footer.slice(0,footer.indexOf('<div class="contact-top">'))+footer.slice(footer.indexOf('<div class="footer-grid">')):footer;
  await writeFile('dist/'+route,availableLinks(prefix+`<main id="main">${body}${ending}</main></body></html>`));
 }
