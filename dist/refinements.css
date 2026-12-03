@@ -91,7 +91,7 @@ body a:hover,body button:hover{text-decoration:none}
 @media(max-width:600px){.savanna-bento .featureCard .cardContent{max-width:73%}.savanna-bento .createCard .cardContent{max-width:100%}.savanna-bento .createCard .service-figure{height:55%;bottom:2%;right:0}}
 
 /* One-card increments with native swipe and keyboard scrolling. */
-.insights .insight-carousel{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 32px)/2);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:none;padding-bottom:8px;position:relative;overscroll-behavior-x:contain}
+.insights .insight-carousel{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 64px)/3);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:none;padding-bottom:8px;position:relative;overscroll-behavior-x:contain}
 .insight-carousel::-webkit-scrollbar{display:none}
 .insight-carousel .insight-card{scroll-snap-align:start;scroll-snap-stop:always}
 .carousel-controls{display:flex;align-items:center;justify-content:space-between;margin-top:28px}
@@ -124,3 +124,6 @@ body:has(.stepped-form) .page-hero{padding-block:54px 48px}
 .contact-page-background{position:relative;isolation:isolate;background:transparent}
 .contact-dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:transparent}
 .contact-page-background .page-hero,.contact-page-background .contact-layout{position:relative}
+
+@media(min-width:601px) and (max-width:1000px){.insights .insight-carousel{grid-auto-columns:calc((100% - 32px)/2)}}
+.insights .article-meta>.practice-note-label{padding:0;background:none;color:var(--muted);border-radius:0;font-size:11px}
