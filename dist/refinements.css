@@ -127,3 +127,11 @@ body:has(.stepped-form) .page-hero{padding-block:54px 48px}
 
 @media(min-width:601px) and (max-width:1000px){.insights .insight-carousel{grid-auto-columns:calc((100% - 32px)/2)}}
 .insights .article-meta>.practice-note-label{padding:0;background:none;color:var(--muted);border-radius:0;font-size:11px}
+
+/* Contact: neutral page, wider enquiry form, quiet contact details. */
+body:has(.contact-page-background):not(.dark){--paper:#fff;background:#fff}
+.contact-page-background .contact-email{display:inline-flex;align-items:center;gap:9px;font-size:14px;line-height:1.5;color:var(--muted);text-decoration:none;margin-bottom:30px;max-width:100%}
+.contact-email svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;stroke-width:1.5}
+.contact-email span{min-width:0;overflow-wrap:anywhere}
+.contact-page-background .contact-email:hover{color:var(--ink)}
+@media(min-width:821px){.contact-page-background .contact-layout{grid-template-columns:minmax(0,calc(25% - 32px)) minmax(0,75%);gap:32px}.contact-page-background .stepped-form{width:100%;max-width:none}.contact-page-background .contact-details address{font-size:14px}.contact-page-background .contact-details h2{font-size:1.35rem}}
